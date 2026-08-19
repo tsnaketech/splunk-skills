@@ -1,0 +1,23 @@
+{
+  "skill_name": "splunk-regex",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mon extraction ne renvoie rien et je comprends pas pourquoi : | rex field=_raw \"^user=(?<u>\\S+)\" sur des logs qui contiennent bien user=jdoe",
+      "expected_output": "Identifie que ^ ancre avant le timestamp qui prefixe _raw, donc l'ancre ne peut pas matcher. Demande ou utilise un evenement reel, propose de retirer l'ancre ou d'ancrer apres le timestamp, et rappelle de verifier la couverture avec isnull sur les non-matchs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Mes evenements multi-lignes (stack traces Java) sont decoupes en un evenement par ligne. Comment je corrige ca ?",
+      "expected_output": "Identifie que c'est un probleme de LINE_BREAKER, pas d'extraction. Donne SHOULD_LINEMERGE=false avec LINE_BREAKER capturant les retours ligne en groupe 1 et un lookahead, explique que le groupe 1 est supprime, mentionne TRUNCATE, et precise que ca ne s'applique qu'aux nouvelles donnees indexees.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Je veux extraire le customer_id de mes logs pour pouvoir faire du tstats dessus. Tu me donnes la config props.conf ?",
+      "expected_output": "Verifie d'abord que l'index-time est justifie plutot que de foncer. Donne les TROIS fichiers requis (transforms.conf avec WRITE_META, props.conf avec TRANSFORMS-, fields.conf avec INDEXED=true), signale l'irreversibilite, le deploiement sur indexeurs et non sur UF, et conseille de tester le pattern en rex d'abord.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "splunk-troubleshooting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Depuis ce matin les donnees d'un de nos serveurs n'arrivent plus dans Splunk. Par ou je commence ?",
+      "expected_output": "Commence par la recherche de localisation (count, newest, last_arrival, latency) pour distinguer collecte arretee / timestamps faux / latence. Ne saute pas a une cause. Enchaine sur les forwarders silencieux via tcpin_connections et l'absence comme signal, puis TailReader/ExecProcessor selon le cas.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Nos alertes de securite ne se declenchent plus depuis deux semaines mais les recherches ont l'air de tourner.",
+      "expected_output": "Distingue les quatre causes : search skippee, search qui tourne sans resultat, resultats mais suppression/trigger, ou action d'alerte en echec. Donne la recherche scheduler par status, puis result_count, puis rest saved/searches pour alert.suppress, puis sendmodalert. Signale qu'une detection skippee est un trou de couverture non rattrape.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "L'indexation a plusieurs heures de retard, les queues sont pleines. On augmente la taille des queues ?",
+      "expected_output": "Explique de lire la chaine de queues depuis l'aval, identifie que indexQueue plein = probleme de disque/IO ou de volume, et dit clairement qu'augmenter la taille des queues ne corrige pas un deficit soutenu. Verifie aussi maxKBps 256 par defaut sur les UF. Distingue le cas aggQueue qui lui est reellement corrigeable via LINE_BREAKER.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "splunk-env",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ecris-moi une recherche qui compte les echecs d'authentification par utilisateur sur les dernieres 24h.",
+      "expected_output": "Utilise les noms d'index, de sourcetype et de champs reels documentes dans le skill plutot que des noms plausibles. Si le skill n'est pas rempli ou si l'info manque, le dit explicitement et propose la recherche de decouverte au lieu de deviner.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Je peux utiliser tstats summariesonly=t sur le datamodel Authentication pour un backtest sur 90 jours ?",
+      "expected_output": "Consulte la fenetre d'acceleration documentee dans knowledge-objects.md et repond en fonction. Si la fenetre est plus courte que 90 jours, signale que la recherche retournera un resultat partiel ou vide sans erreur, et propose summariesonly=f ou du stats brut.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Comment je remplis ce skill pour un nouveau client ?",
+      "expected_output": "Renvoie vers COLLECT.md et le script collect_env.py, indique l'ordre des sections, insiste sur l'etape de sanitization avant de sauvegarder, et sur le renommage du repertoire en splunk-env-<client> ainsi que la mise a jour de la description.",
+      "files": []
+    }
+  ]
+}

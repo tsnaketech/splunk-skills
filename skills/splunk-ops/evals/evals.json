@@ -1,0 +1,23 @@
+{
+  "skill_name": "splunk-ops",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "On doit garder les logs de securite 7 ans pour la conformite. Tu me donnes la conf indexes.conf ?",
+      "expected_output": "Donne frozenTimePeriodInSecs ET maxTotalDataSizeMB explicitement, en expliquant que le premier des deux atteint gagne et que laisser le defaut 500GB fera supprimer les donnees bien avant 7 ans. Mentionne repFactor=auto si cluster, coldToFrozenDir pour l'archivage, le deploiement via le cluster manager, et l'irreversibilite.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "J'ai deploye mon TA avec ses props.conf sur tous les universal forwarders mais le parsing ne se fait pas.",
+      "expected_output": "Identifie que les UF ne parsent pas : props.conf/transforms.conf index-time doivent etre sur les indexeurs (ou un heavy forwarder). Explique le tableau de repartition par tier, propose de deployer le TA aussi sur les indexeurs via le cluster bundle, et de verifier avec btool sur la cible.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Le client veut savoir si sa plateforme peut absorber 200 Go/jour de plus.",
+      "expected_output": "Refuse de donner un chiffre sans mesure. Propose les trois mesures : volume actuel et tendance via license_usage.log, marge des indexeurs en CPU et surtout IOPS, et concurrence de recherche actuelle vs limite calculee. Nomme la contrainte qui sature en premier plutot que de donner un dimensionnement generique.",
+      "files": []
+    }
+  ]
+}

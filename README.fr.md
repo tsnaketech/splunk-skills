@@ -1,0 +1,55 @@
+# Splunk Skills
+
+*[English](./README.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Italiano](./README.it.md)*
+
+Une collection d'[Agent Skills](https://www.anthropic.com/news/skills) pour travailler
+avec Splunk — SPL, regex et extraction de champs, administration de la plateforme,
+diagnostic d'incidents, développement d'add-ons (TA) avec le framework UCC, et le
+Design System Splunk UI.
+
+Les skills se chargent automatiquement quand leur `description` correspond à la
+demande — il n'y a ni commande à lancer ni skill à choisir à la main. Posez une
+question Splunk et la skill pertinente se déclenche d'elle-même.
+
+## Skills
+
+| Skill | À utiliser pour |
+|---|---|
+| [`splunk-spl`](./skills/splunk-spl) | Écrire, relire, déboguer et optimiser des recherches SPL |
+| [`splunk-regex`](./skills/splunk-regex) | `rex`/`regex`, extractions de champs, `props.conf` / `transforms.conf` |
+| [`splunk-ops`](./skills/splunk-ops) | Administration de la plateforme en régime stable : déploiement, rétention, capacité, auth |
+| [`splunk-troubleshooting`](./skills/splunk-troubleshooting) | Diagnostiquer une plateforme en panne ou dégradée via les index internes |
+| [`splunk-ucc-framework`](./skills/splunk-ucc-framework) | Développer des Technology Add-ons (TA) avec le framework UCC |
+| [`splunk-ui`](./skills/splunk-ui) | Construire des apps React et dashboards avec le Design System `@splunk/*` |
+| [`splunk-env-template`](./skills/splunk-env-template) | Gabarit à copier par client/environnement, documentant les vrais noms d'index, sourcetypes et particularités |
+
+Les frontières entre skills — par exemple `rex` appartient à `splunk-regex` et non à
+`splunk-spl`, "ops" est le régime stable tandis que "troubleshooting" est l'incident —
+sont volontaires et documentées dans [AGENTS.md](./AGENTS.md).
+
+## Structure du dépôt
+
+```
+<nom-de-la-skill>/
+├── SKILL.md                Toujours chargé quand la skill se déclenche. Court, règles de décision.
+├── references/*.md         Chargé à la demande, un fichier par domaine de problème.
+├── scripts/                Scripts exécutables, le cas échéant.
+└── evals/evals.json        Cas de test.
+```
+
+Il n'y a volontairement aucune skill routeur ou index. Le routage se fait entièrement
+via la `description` de chaque skill.
+
+## Utiliser un environnement client
+
+`splunk-env-template` est un gabarit, pas une skill utilisable telle quelle. Copiez-le vers
+`splunk-env-<client>`, suivez `COLLECT.md` pour recueillir les vrais noms d'index,
+sourcetypes, champs et particularités de cette plateforme, puis complétez `SKILL.md`.
+Ne remplissez et ne commitez jamais de données client réelles dans
+`splunk-env-template` lui-même.
+
+## Contribuer
+
+Lisez d'abord [AGENTS.md](./AGENTS.md) — il définit les frontières entre skills, les
+conventions de rédaction, et les étapes de validation/packaging à exécuter avant de
+soumettre une modification.

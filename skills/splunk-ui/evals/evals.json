@@ -1,0 +1,29 @@
+{
+  "skill_name": "splunk-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ecris-moi un composant React qui affiche les resultats d'une recherche Splunk dans un tableau, pour une page de mon app Splunk.",
+      "expected_output": "Enveloppe dans SplunkThemeProvider (obligatoire) avec family/density/colorScheme. Utilise les imports individuels @splunk/react-ui/Table et non l'import nomme. Utilise SearchJob avec desabonnement et job.cancel() au cleanup. Gere loading via WaitSpinner et erreur via Message. Respecte la structure fields/columns du resultat SearchJob plutot que d'inventer un format de lignes.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "J'ai cette erreur au build : Module not found: Error: Can't resolve 'querystring' dans @splunk/splunk-utils",
+      "expected_output": "Identifie le probleme Webpack 5 qui ne polyfill plus les modules Node. Donne yarn add querystring-es3 et le resolve.fallback dans webpack.config.js. Ne propose pas de downgrade de Webpack ni de retirer splunk-utils.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Je veux ajouter des petits graphes sparkline dans mon dashboard Splunk, je prends @splunk/react-sparkline ?",
+      "expected_output": "Signale que @splunk/react-sparkline est deprecie et ne doit pas etre utilise dans un nouveau projet. Propose @splunk/visualizations/Line ou Area avec dimensions reduites et axes masques comme equivalent, avec un exemple.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Mon composant Splunk UI ne s'affiche pas correctement, corrige ca.",
+      "expected_output": "Refuse de deviner lequel des pitfalls (double instance de react-ui, polyfill querystring, versioning ~ vs ^, deduplication styled-components) est en cause. Demande le message d'erreur exact, la stack trace, les versions des packages @splunk/* installees et un extrait du code avant de proposer un correctif.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "splunk-ucc-framework",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Je prefere ecrire mon globalConfig en YAML pour pouvoir mettre des commentaires, ucc-gen le supporte non ?",
+      "expected_output": "Confirme que ucc-gen l'accepte mais avertit qu'en pratique le YAML est reecrit pendant le build et produit un add-on non fonctionnel. Recommande JSON comme source de verite. Si le YAML est souhaite malgre tout, donne le pattern conversion YAML vers JSON avant le build, avec le JSON en artefact gitignore et jamais pointer ucc-gen sur le YAML.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Mon modular input recollecte les memes evenements a chaque execution, comment je gere ca ?",
+      "expected_output": "Explique le pattern de checkpoint avec solnlib, en prefixant la cle par input_name pour un checkpoint independant par instance d'input. Montre la pagination avec filtre cote API et sauvegarde du checkpoint uniquement si des donnees ont ete collectees. Mentionne les logs du TA pour verifier.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mon hook JS custom ne se charge pas dans la page Configuration, j'ai bien mis le fichier dans appserver/static/js/build/ et declare le src dans globalConfig.",
+      "expected_output": "Identifie que le fichier doit etre dans le sous-dossier custom/ et non directement dans build/. Rappelle que src est le nom du fichier sans extension et sans chemin, que type doit etre external avec un export default class, qu'aucun import npm n'est possible car les fichiers custom ne passent pas par Webpack, et conseille de verifier la console navigateur.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "J'ai une erreur 404 sur mon REST handler custom, tu peux me dire ce qui cloche ?",
+      "expected_output": "Refuse de deviner parmi les causes possibles (mismatch restRoot/nom de la TA, mauvais nom d'endpoint, handler non enregistre) sans donnees. Demande le restRoot et meta.name du globalConfig.json, l'URL exacte appelee et le contenu de restmap.conf genere avant de proposer un diagnostic.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "splunk-spl",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Voici une recherche qui met 12 minutes, tu peux l'optimiser ? index=proxy | search status=403 | join user [search index=hr | fields user, department] | sort - _time | stats count by user, department",
+      "expected_output": "Identifie le join (limite 50k silencieuse), le filtre apres le pipe, le sort inutile avant stats, l'absence de borne temporelle. Propose une reecriture avec stats ou lookup, et explique chaque changement avant de reecrire.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Ecris-moi une detection qui alerte quand un compte a plus de 10 echecs d'authentification en une heure depuis une meme source, tournant toutes les heures.",
+      "expected_output": "tstats sur datamodel=Authentication avec syntaxe correcte (WHERE avant BY, champs qualifies), fenetre snappee alignee sur le cron avec marge de latence, rename du prefixe, firstTime/lastTime, exclusions par lookup. Signale l'hypothese CIM/acceleration.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Ma recherche tstats renvoie zero resultat alors que les donnees existent, je comprends pas : | tstats count where index=firewall by action",
+      "expected_output": "Identifie que 'action' est un champ extrait a la recherche donc invisible pour tstats sur evenements bruts. Propose le diagnostic (comparer avec stats), et les deux issues : stats classique ou data model accelere.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Ajoute un filtre sur le champ risk_score a cette recherche pour ne garder que les evenements a risque : index=web sourcetype=access_combined | stats count by user",
+      "expected_output": "Ne suppose pas que risk_score existe dans ces donnees ni sa casse/plage de valeurs. Refuse d'ajouter le filtre a l'aveugle et demande une verification via 'fieldsummary' ou un evenement echantillon avant d'ecrire risk_score>seuil.",
+      "files": []
+    }
+  ]
+}
