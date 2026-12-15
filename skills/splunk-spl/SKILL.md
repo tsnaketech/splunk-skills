@@ -71,7 +71,9 @@ makes a search fast.
 2. **Then `sourcetype=` / `host=` / `source=`** — these are indexed fields, so
    filtering on them happens before events are decompressed.
 3. **Then raw-text terms**, ideally `TERM()` for values containing minor breakers
-   (IPs, GUIDs, paths) so Splunk uses the index rather than scanning.
+   (IPs, GUIDs, paths) so Splunk uses the index rather than scanning. A filter on a
+   calculated field or alias (`log_level` in `_internal` is one) never reaches the
+   index — add the value as a raw term too; see `references/performance.md`.
 4. **Then time** — always bound it. `earliest=-24h@h latest=@h` snaps to the hour
    and lets Splunk reuse cache across runs; `-24h` unsnapped does not.
 5. **Then `fields`** — dropping unused fields early cuts the volume moved to the
@@ -119,8 +121,10 @@ correct-looking SPL is commonly wrong.
   field naming, `summariesonly`, `prestats`. Read this whenever the task mentions
   a data model, CIM, `tstats`, or "make this faster at scale".
 - **`references/performance.md`** — why a search is slow, subsearch limits,
-  `transaction`, `mvexpand` memory, map/reduce behaviour, `TERM()`. Read when
-  debugging slowness or writing anything that will run on high-volume indexes.
+  `transaction`, `mvexpand` memory, map/reduce behaviour, `TERM()`, field filters
+  that scan everything, slow `| rest` calls, expensive wrapper macros, and how to
+  measure a rewrite and prove it returns the same results. Read when debugging
+  slowness or writing anything that will run on high-volume indexes.
 - **`references/joins-lookups.md`** — replacing `join`, lookup syntax and
   gotchas, `inputlookup`/`outputlookup`, wildcard and CIDR matching. Read for any
   enrichment or correlation task.

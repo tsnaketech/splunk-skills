@@ -67,7 +67,7 @@ splunk show cluster-status --verbose
 ```
 
 ```spl
-index=_internal sourcetype=splunkd log_level IN (ERROR, WARN) earliest=-1h
+index=_internal sourcetype=splunkd (ERROR OR WARN) log_level IN (ERROR, WARN) earliest=-1h
 | stats count BY component, host
 | sort - count
 ```

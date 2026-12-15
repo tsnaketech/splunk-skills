@@ -27,11 +27,15 @@ The main diagnostic index. Key sourcetypes:
 First look at any platform:
 
 ```spl
-index=_internal sourcetype=splunkd log_level IN (ERROR, WARN) earliest=-24h@h
+index=_internal sourcetype=splunkd (ERROR OR WARN) log_level IN (ERROR, WARN) earliest=-24h@h
 | stats count, latest(_time) AS last_seen BY host, component, log_level
 | eval last_seen = strftime(last_seen, "%F %T")
 | sort - count
 ```
+
+The raw terms `(ERROR OR WARN)` are not redundant: `log_level` is a calculated field
+in recent versions, so a filter on it alone reads every splunkd event (see
+`splunk-spl/references/performance.md`, "Field filters that never reach the index").
 
 Recurring components at the top of that list are where the problems are. A component
 producing thousands of warnings a day is either broken or generating noise that masks

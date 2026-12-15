@@ -24,6 +24,18 @@
       "prompt": "Ajoute un filtre sur le champ risk_score a cette recherche pour ne garder que les evenements a risque : index=web sourcetype=access_combined | stats count by user",
       "expected_output": "Ne suppose pas que risk_score existe dans ces donnees ni sa casse/plage de valeurs. Refuse d'ajouter le filtre a l'aveugle et demande une verification via 'fieldsummary' ou un evenement echantillon avant d'ecrire risk_score>seuil.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Ce panel de dashboard met 50 secondes sur 24h alors qu'il ne renvoie que 160 lignes, pourquoi ? index=_internal sourcetype=splunkd log_level IN (ERROR, FATAL) | stats count by component",
+      "expected_output": "Ne se contente pas de dire 'reduire la periode'. Demande ou fait verifier scanCount vs eventCount et normalizedSearch du job ; explique que log_level est un champ calcule (EVAL-log_level dans props.conf system) donc le filtre est reecrit en OR avec source=\"*\" et ne filtre pas dans l'index. Propose d'ajouter les termes bruts (ERROR OR FATAL) avant log_level IN (...), et de verifier que le resultat est identique (meme nombre de lignes) avant/apres.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Mon dashboard d'admin liste les recherches planifiees avec | rest /servicesNS/-/-/saved/searches count=0 | search is_scheduled=1 | table title eai:acl.app cron_schedule, et ca prend 30 secondes, tu peux accelerer ?",
+      "expected_output": "Propose f= pour ne ramener que les champs utilises (avec f=eai:acl* et non f=eai:acl.app), search=\"is_scheduled=1\" cote serveur en gardant le filtre, add_orphan_field=0, une seule requete rest partagee si plusieurs panels l'appellent, et mesure avant/apres en plusieurs executions car la duree depend de la charge de splunkd. Mentionne la lookup planifiee en dernier recours avec la contrepartie de fraicheur.",
+      "files": []
     }
   ]
 }

@@ -306,7 +306,7 @@ the skill that becomes genuinely valuable after a few months.
 Starting points:
 
 ```spl
-index=_internal sourcetype=splunkd log_level IN (ERROR, WARN) earliest=-7d@d
+index=_internal sourcetype=splunkd (ERROR OR WARN) log_level IN (ERROR, WARN) earliest=-7d@d
 | stats count, latest(_time) AS last BY component, host
 | eval last = strftime(last, "%F %T")
 | sort - count

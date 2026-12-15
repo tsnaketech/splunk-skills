@@ -103,7 +103,7 @@ throughout. See `splunk-ops/references/maintenance.md`.
 
 ```spl
 index=_internal sourcetype=splunkd component IN (CMMaster, CMPeer, BucketReplicator)
-    log_level IN (WARN, ERROR) earliest=-24h
+    (WARN OR ERROR) log_level IN (WARN, ERROR) earliest=-24h
 | stats count BY host, component, message
 | sort - count
 ```
@@ -153,7 +153,7 @@ peers into a broken configuration.
 ## Peers that will not join
 
 ```spl
-index=_internal sourcetype=splunkd component IN (CMPeer, CMMaster) log_level IN (WARN, ERROR) earliest=-1h
+index=_internal sourcetype=splunkd component IN (CMPeer, CMMaster) (WARN OR ERROR) log_level IN (WARN, ERROR) earliest=-1h
 | table _time, host, component, message
 | sort - _time
 ```
@@ -198,7 +198,7 @@ splunk show kvstore-status
 ```
 
 ```spl
-index=_internal sourcetype=splunkd component=KVStore* log_level IN (WARN, ERROR) earliest=-24h
+index=_internal sourcetype=splunkd component=KVStore* (WARN OR ERROR) log_level IN (WARN, ERROR) earliest=-24h
 | stats count BY host, message
 ```
 

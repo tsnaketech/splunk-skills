@@ -139,7 +139,7 @@ index=_internal source=*metrics.log group=tcpin_connections earliest=-7d
 From the forwarder side, connection failures appear as:
 
 ```spl
-index=_internal sourcetype=splunkd component=TcpOutputProc log_level IN (WARN, ERROR) earliest=-24h
+index=_internal sourcetype=splunkd component=TcpOutputProc (WARN OR ERROR) log_level IN (WARN, ERROR) earliest=-24h
 | stats count BY host, message
 | sort - count
 ```
@@ -162,7 +162,7 @@ Check the receiving side is actually listening:
 ## File monitoring problems
 
 ```spl
-index=_internal sourcetype=splunkd component IN (TailReader, WatchedFile) log_level IN (WARN, ERROR) earliest=-24h
+index=_internal sourcetype=splunkd component IN (TailReader, WatchedFile) (WARN OR ERROR) log_level IN (WARN, ERROR) earliest=-24h
 | table _time, host, component, message
 | sort - _time
 ```
