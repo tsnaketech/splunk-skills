@@ -1,6 +1,6 @@
 # Splunk Skills
 
-*[English](./README.md) · [Français](./README.fr.md) · [Español](./README.es.md) · [Italiano](./README.it.md)*
+*[English](./README.md) · [Français](./README.fr.md) · [Español](./README.es.md) · [Italiano](./README.it.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)*
 
 Eine Sammlung von [Agent Skills](https://www.anthropic.com/news/skills) für die Arbeit
 mit Splunk — SPL, Regex und Feldextraktion, Plattformadministration,
