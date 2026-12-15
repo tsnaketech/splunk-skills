@@ -4,8 +4,8 @@ Instructions for agents working in this repository.
 
 ## What this repository is
 
-A collection of Anthropic Skills for Splunk work. Each top-level directory is one skill:
-a `SKILL.md` with YAML frontmatter, plus optional `references/`, `scripts/` and
+A collection of Anthropic Skills for Splunk work. Each directory under `skills/` is one
+skill: a `SKILL.md` with YAML frontmatter, plus optional `references/`, `scripts/` and
 `evals/`.
 
 Skills are loaded by their `description` matching what the user asks. They are not
@@ -15,16 +15,20 @@ description problem, not a content problem.
 ## Layout
 
 ```
-splunk-spl/                 SPL: writing, reviewing, optimising searches
-splunk-regex/               Regex and field extraction, search-time and index-time
-splunk-ops/                 Platform administration (steady state)
-splunk-troubleshooting/     Diagnosing a broken or degraded platform
-splunk-ucc-framework/       Add-on (TA) development with the UCC framework
-splunk-ui/                  Splunk UI Design System (@splunk/* React packages)
-splunk-live-search/         Running read-only searches and REST reads against a live instance
-splunk-studio-converter/    Simple XML to Dashboard Studio conversion and Studio JSON linting
-splunk-app-viz-setup/       Studio custom visualizations and app setup pages, packaged together
-splunk-env-template/        Template for per-environment fact files
+skills/
+├── splunk-spl/                 SPL: writing, reviewing, optimising searches
+├── splunk-regex/               Regex and field extraction, search-time and index-time
+├── splunk-ops/                 Platform administration (steady state)
+├── splunk-troubleshooting/     Diagnosing a broken or degraded platform
+├── splunk-ucc-framework/       Add-on (TA) development with the UCC framework
+├── splunk-ui/                  Splunk UI Design System (@splunk/* React packages)
+├── splunk-live-search/         Running read-only searches and REST reads against a live instance
+├── splunk-studio-converter/    Simple XML to Dashboard Studio conversion and Studio JSON linting
+├── splunk-app-viz-setup/       Studio custom visualizations and app setup pages, packaged together
+└── splunk-env-template/        Template for per-environment fact files
+.claude-plugin/marketplace.json   Plugin marketplace manifest (see Releasing)
+VERSION                           Release version, same value as the plugin version
+README.md, README.<lang>.md       User-facing README in nine languages
 ```
 
 Per-skill structure:
@@ -55,7 +59,7 @@ lines currently in force:
 | How do I ship a Studio custom viz, or a setup page for my app? | `splunk-app-viz-setup` |
 | What are the real names in *this* environment? | `splunk-env-<customer>` |
 
-Two boundaries that took work and should not be re-blurred:
+Boundaries that took work and should not be re-blurred:
 
 - **`rex` lives in `splunk-regex`, not `splunk-spl`.** `splunk-spl/references/fields-extraction.md`
   keeps `spath`, multivalue fields, nulls and typing, and points to `splunk-regex` for
@@ -94,6 +98,12 @@ user-facing strings in examples. Descriptions trigger fine on French prompts wit
 French content, and several descriptions list French phrasings explicitly for that
 reason.
 
+One deliberate exception: `skills/splunk-app-viz-setup/scripts/readme_i18n/*.json` are
+translation catalogs for the README that `app_readme.py` generates inside a user's app.
+`en.json` is the source; the other files hold the same keys, placeholders and backtick
+spans in their language. The stray-French check below only reads `*.md`, so it does
+not flag them. Edit `en.json` first, then update every other catalog.
+
 **SKILL.md is the always-loaded part.** It carries the decision rules and the pointers
 to references — not the reference material itself. Target roughly 120–180 lines. If it
 grows past that, something belongs in `references/`.
@@ -121,10 +131,15 @@ the deployed version.
 
 ## Validating and packaging
 
+The scripts come with the `skill-creator` skill; their location depends on where it is
+installed (for example `/mnt/skills/examples/skill-creator` on claude.ai, or the
+`skill-creator` plugin directory under `~/.claude/plugins/` in Claude Code). Set
+`SKILL_CREATOR` to that directory:
+
 ```bash
-python /mnt/skills/examples/skill-creator/scripts/quick_validate.py <skill-dir>
-PYTHONPATH=/mnt/skills/examples/skill-creator \
-  python /mnt/skills/examples/skill-creator/scripts/package_skill.py <skill-dir>
+python "$SKILL_CREATOR/scripts/quick_validate.py" skills/<skill-name>
+PYTHONPATH="$SKILL_CREATOR" \
+  python "$SKILL_CREATOR/scripts/package_skill.py" skills/<skill-name>
 ```
 
 Frontmatter constraints enforced by the validator:
@@ -132,6 +147,9 @@ Frontmatter constraints enforced by the validator:
 - `name` must be kebab-case: lowercase letters, digits and hyphens only.
 - `description` must not contain angle brackets.
 - `name` must match the directory name.
+- `description` must be at most 1024 characters.
+- The frontmatter must parse as YAML: an unquoted `: ` inside the description breaks
+  it. Rephrase (a parenthesis or a comma) rather than quoting.
 
 Check for stray French before packaging:
 
@@ -158,8 +176,13 @@ changes, so for every release:
    (same value).
 2. When adding or removing a skill, update the `skills` list.
    `splunk-env-template` stays out of it.
-3. Run `claude plugin validate .`.
+3. When a skill is added, removed or renamed, update every README: `README.md` and its
+   translations (`README.fr.md`, `.de`, `.es`, `.it`, `.ja`, `.ko`, `.zh-CN`, `.zh-TW`).
+   They must keep the same headings, table rows, code blocks and links as `README.md`;
+   the skill count in each intro changes with them.
+4. Run `claude plugin validate .`.
 
+## Adding a skill
 
 1. Check the boundary table above. If the new skill overlaps an existing description,
    fix the boundary before writing content.
@@ -171,7 +194,7 @@ changes, so for every release:
 5. Add `evals/evals.json` with at least three cases, including one where the correct
    behaviour is to refuse to guess and ask for a real sample or a measurement instead.
 6. Update the layout and boundary tables in this file.
-7. Add the skill to the `skills` list of `.claude-plugin/marketplace.json`.
+7. Follow the release steps above: `skills` list, version bump, READMEs.
 
 ## Things not to do
 
