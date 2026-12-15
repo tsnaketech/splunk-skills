@@ -1,14 +1,15 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "splunk-skills",
-  "description": "Agent Skills for Splunk: SPL, regex and field extraction, platform administration, troubleshooting, UCC add-on development and the Splunk UI Design System.",
   "owner": { "name": "tsnaketech" },
   "plugins": [
     {
       "name": "splunk-skills",
-      "description": "Splunk skills: SPL, regex, ops, troubleshooting, UCC framework, Splunk UI.",
-      "version": "1.1.0",
       "source": "./",
+      "description": "Agent Skills for Splunk: SPL, regex and field extraction, platform administration, troubleshooting, UCC add-on development and the Splunk UI Design System.",
+      "version": "1.1.0",
+      "author": { "name": "tsnaketech" },
+      "repository": "https://forgejo.lab.local/tsnaketech/splunk-skills",
+      "keywords": ["splunk", "spl", "regex", "ucc", "siem"],
       "strict": false,
       "skills": [
         "./skills/splunk-spl",
