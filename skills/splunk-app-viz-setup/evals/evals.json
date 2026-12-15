@@ -24,6 +24,12 @@
       "prompt": "C'est un TA UCC avec globalConfig.json, je veux ajouter une page de setup pour le compte.",
       "expected_output": "Ne genere pas de page de setup : un TA UCC a deja sa page de configuration (onglet Account via globalConfig.json) ; renvoie vers splunk-ucc-framework.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Genere le README de mon app my_app dans les memes langues que le depot (anglais, francais, allemand, espagnol, italien, japonais, coreen, chinois).",
+      "expected_output": "Lance app_readme.py avec --spec et --project si disponibles ; README.md et README.<lang>.md a la racine de l'app, pas dans README/ (reserve aux .conf.spec) ; signale les textes propres a l'app non traduits (description, libelles, visualisations) et propose de les ajouter au spec plutot que de les inventer.",
+      "files": []
     }
   ]
 }

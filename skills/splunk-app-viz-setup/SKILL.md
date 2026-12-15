@@ -40,10 +40,16 @@ administrator enters once. Each is easy alone. The traps are at the seams:
    without `--dry-run`. It writes the view, JS, CSS and conf spec and adds the
    app.conf / default.meta entries; it never overwrites an existing file without
    `--force`.
-3. **Package.** `python3 scripts/package_app.py --app-dir <app> --project <viz project> --out dist`.
-4. **Check.** `python3 scripts/check_app.py dist/<id>-<version>.tar.gz`, then Splunk
+3. **README.** `python3 scripts/app_readme.py --app-dir <app> --spec fields.json --project <viz project>`
+   writes `README.md` and `README.<lang>.md` in the nine languages of this repository's
+   READMEs (en, fr, de, es, it, ja, ko, zh-CN, zh-TW), from what the app really contains.
+   Fixed text is translated in `scripts/readme_i18n/`; the app's own text (description,
+   field labels, viz names) stays as written unless the spec gives translations, and the
+   script lists what is still untranslated. Restrict with `--langs`.
+4. **Package.** `python3 scripts/package_app.py --app-dir <app> --project <viz project> --out dist`.
+5. **Check.** `python3 scripts/check_app.py dist/<id>-<version>.tar.gz`, then Splunk
    AppInspect (`splunk-appinspect inspect … --included-tags cloud` for Splunk Cloud).
-5. **Test on a dev instance**, never first on production: install, confirm the Set up
+6. **Test on a dev instance**, never first on production: install, confirm the Set up
    page opens on first launch, save, reopen and save again, and add the viz to a
    Studio dashboard from the visualization picker.
 
@@ -68,6 +74,7 @@ install command.
 |---|---|
 | `scripts/setup_page.py` | Field spec → setup view, JS (REST via splunkjs), CSS, `README/<conf>.conf.spec`, app.conf and default.meta wiring, nav and home view if missing |
 | `scripts/package_app.py` | App tree + built vizs → one `.tar.gz`; merges visualizations.conf and default.meta (`export = system`), fills the build number, writes app.manifest if missing |
+| `scripts/app_readme.py` | Multilingual README.md / README.<lang>.md from app.conf, the setup spec and the vizs |
 | `scripts/check_app.py` | Static checks: identity and versions, local/ shipped, setup wiring, viz framework and config.json, `sc_admin`, secrets in .conf, XML well-formedness |
 
 ## Reference files

@@ -88,6 +88,10 @@ class Check:
         if "<@" in build:
             self.errors.append("app.conf: build is still the template placeholder; package with "
                                "package_app.py or yarn package, do not install the source tree")
+        if not os.path.isfile(self.p("README.md")):
+            self.warnings.append("README.md missing at the app root (generate it with app_readme.py)")
+        if os.path.isfile(self.p("README")):
+            self.errors.append("README is a file: README/ must be a folder (it holds the .conf.spec files)")
         if not os.path.isfile(self.p("app.manifest")):
             self.warnings.append("app.manifest missing (AppInspect and Splunk Cloud vetting expect it)")
 
