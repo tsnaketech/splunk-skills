@@ -27,6 +27,24 @@ Die Grenzen zwischen den Skills — z. B. gehört `rex` zu `splunk-regex` und ni
 `splunk-spl`, "ops" ist Regelbetrieb, während "troubleshooting" Vorfallbearbeitung
 ist — sind bewusst gewählt und in [AGENTS.md](./AGENTS.md) dokumentiert.
 
+## Installation in Claude Code
+
+Das Repository ist ein Plugin-Marketplace (`.claude-plugin/marketplace.json`) mit einem einzigen Plugin, `splunk-skills`, das die sechs oben genannten Skills enthält (`splunk-env-template` ist nicht enthalten: Es wird pro Umgebung kopiert, siehe unten).
+
+```bash
+claude plugin marketplace add tsnaketech/splunk-skills
+claude plugin install splunk-skills@splunk-skills
+```
+
+`tsnaketech/splunk-skills` ist das GitHub-Repository; jede Git-URL eines Mirrors funktioniert auf dieselbe Weise (`claude plugin marketplace add https://<host>/<owner>/splunk-skills.git`). Claude Code nach der Installation neu starten. Um eine neue Version zu erhalten:
+
+```bash
+claude plugin marketplace update splunk-skills
+claude plugin update splunk-skills@splunk-skills
+```
+
+Um stattdessen einen Skill auf claude.ai hochzuladen, den Ordner zippen (zum Beispiel `skills/splunk-spl/` als `splunk-spl.zip`, wobei der Ordner `splunk-spl/` im Wurzelverzeichnis des Archivs liegt).
+
 ## Repository-Struktur
 
 ```

@@ -136,7 +136,19 @@ for f in sorted(pathlib.Path(sys.argv[1]).rglob('*.md')):
 
 Em dashes in descriptions will match that pattern — check the hits rather than assuming.
 
-## Adding a skill
+## Releasing
+
+The repository is also a Claude Code plugin marketplace:
+`.claude-plugin/marketplace.json` declares one plugin, `splunk-skills`, whose `skills`
+list names every skill to ship. Installed plugins only update when that `version`
+changes, so for every release:
+
+1. Bump `VERSION` and the plugin `version` in `.claude-plugin/marketplace.json`
+   (same value).
+2. When adding or removing a skill, update the `skills` list.
+   `splunk-env-template` stays out of it.
+3. Run `claude plugin validate .`.
+
 
 1. Check the boundary table above. If the new skill overlaps an existing description,
    fix the boundary before writing content.
@@ -148,6 +160,7 @@ Em dashes in descriptions will match that pattern — check the hits rather than
 5. Add `evals/evals.json` with at least three cases, including one where the correct
    behaviour is to refuse to guess and ask for a real sample or a measurement instead.
 6. Update the layout and boundary tables in this file.
+7. Add the skill to the `skills` list of `.claude-plugin/marketplace.json`.
 
 ## Things not to do
 
