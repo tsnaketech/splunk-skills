@@ -4,7 +4,8 @@
 
 A collection of [Agent Skills](https://www.anthropic.com/news/skills) for working with
 Splunk — SPL, regex and field extraction, platform administration, troubleshooting,
-add-on (TA) development with the UCC framework, and the Splunk UI Design System.
+add-on (TA) development with the UCC framework, the Splunk UI Design System, live
+read-only searches, Dashboard Studio conversion, and custom visualizations with setup pages.
 
 Skills are loaded automatically when their `description` matches what you ask — there
 is no command to run and no skill to pick by hand. Ask a Splunk question and the
@@ -20,6 +21,9 @@ relevant skill triggers on its own.
 | [`splunk-troubleshooting`](./skills/splunk-troubleshooting) | Diagnosing a broken or degraded platform via the internal indexes |
 | [`splunk-ucc-framework`](./skills/splunk-ucc-framework) | Building Technology Add-ons (TAs) with the UCC framework |
 | [`splunk-ui`](./skills/splunk-ui) | Building React apps and dashboards with the `@splunk/*` Design System |
+| [`splunk-live-search`](./skills/splunk-live-search) | Running read-only searches and REST reads against a live instance, through the API |
+| [`splunk-studio-converter`](./skills/splunk-studio-converter) | Converting Simple XML dashboards to Dashboard Studio, with a report of what did not convert |
+| [`splunk-app-viz-setup`](./skills/splunk-app-viz-setup) | Dashboard Studio custom visualizations and app setup pages, packaged in one app |
 | [`splunk-env-template`](./skills/splunk-env-template) | Template to copy per customer/environment, documenting real index names, sourcetypes and quirks |
 
 The dividing lines between skills — e.g. `rex` belongs to `splunk-regex` and not
@@ -29,7 +33,7 @@ deliberate and documented in [AGENTS.md](./AGENTS.md).
 ## Install in Claude Code
 
 The repository is a plugin marketplace (`.claude-plugin/marketplace.json`) holding one
-plugin, `splunk-skills`, with the six skills above (`splunk-env-template` is not
+plugin, `splunk-skills`, with the nine skills above (`splunk-env-template` is not
 included: copy it per environment, see below).
 
 ```bash

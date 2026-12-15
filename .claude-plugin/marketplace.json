@@ -1,15 +1,27 @@
 {
   "name": "splunk-skills",
-  "owner": { "name": "tsnaketech" },
+  "owner": {
+    "name": "tsnaketech"
+  },
   "plugins": [
     {
       "name": "splunk-skills",
       "source": "./",
-      "description": "Agent Skills for Splunk: SPL, regex and field extraction, platform administration, troubleshooting, UCC add-on development and the Splunk UI Design System.",
-      "version": "1.1.0",
-      "author": { "name": "tsnaketech" },
+      "description": "Agent Skills for Splunk: SPL, regex and field extraction, platform administration, troubleshooting, UCC add-on development, the Splunk UI Design System, live read-only searches through the REST API, Simple XML to Dashboard Studio conversion, and Studio custom visualizations with app setup pages.",
+      "version": "1.2.0",
+      "author": {
+        "name": "tsnaketech"
+      },
       "repository": "https://github.com/tsnaketech/splunk-skills",
-      "keywords": ["splunk", "spl", "regex", "ucc", "siem"],
+      "keywords": [
+        "splunk",
+        "spl",
+        "regex",
+        "ucc",
+        "siem",
+        "dashboard-studio",
+        "rest-api"
+      ],
       "strict": false,
       "skills": [
         "./skills/splunk-spl",
@@ -17,7 +29,10 @@
         "./skills/splunk-ops",
         "./skills/splunk-troubleshooting",
         "./skills/splunk-ucc-framework",
-        "./skills/splunk-ui"
+        "./skills/splunk-ui",
+        "./skills/splunk-live-search",
+        "./skills/splunk-studio-converter",
+        "./skills/splunk-app-viz-setup"
       ]
     }
   ]

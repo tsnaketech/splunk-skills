@@ -4,8 +4,9 @@
 
 Una colección de [Agent Skills](https://www.anthropic.com/news/skills) para trabajar
 con Splunk — SPL, regex y extracción de campos, administración de la plataforma,
-diagnóstico de incidentes, desarrollo de add-ons (TA) con el framework UCC, y el
-Design System de Splunk UI.
+diagnóstico de incidentes, desarrollo de add-ons (TA) con el framework UCC, el Design System Splunk UI,
+búsquedas en vivo de solo lectura, la conversión a Dashboard Studio, y
+visualizaciones personalizadas con páginas de setup.
 
 Las skills se cargan automáticamente cuando su `description` coincide con lo que se
 pide — no hay ningún comando que ejecutar ni skill que elegir a mano. Haz una
@@ -21,6 +22,9 @@ pregunta sobre Splunk y la skill pertinente se activa por sí sola.
 | [`splunk-troubleshooting`](./skills/splunk-troubleshooting) | Diagnosticar una plataforma caída o degradada mediante los índices internos |
 | [`splunk-ucc-framework`](./skills/splunk-ucc-framework) | Construir Technology Add-ons (TA) con el framework UCC |
 | [`splunk-ui`](./skills/splunk-ui) | Construir apps React y dashboards con el Design System `@splunk/*` |
+| [`splunk-live-search`](./skills/splunk-live-search) | Ejecutar búsquedas y lecturas REST de solo lectura en una instancia, mediante la API |
+| [`splunk-studio-converter`](./skills/splunk-studio-converter) | Convertir dashboards Simple XML a Dashboard Studio, con un informe de lo que no se convirtió |
+| [`splunk-app-viz-setup`](./skills/splunk-app-viz-setup) | Visualizaciones personalizadas de Dashboard Studio y páginas de setup, empaquetadas en una app |
 | [`splunk-env-template`](./skills/splunk-env-template) | Plantilla a copiar por cliente/entorno, documentando los nombres reales de índices, sourcetypes y particularidades |
 
 Los límites entre skills — p. ej. `rex` pertenece a `splunk-regex` y no a
@@ -29,7 +33,7 @@ incidentes — son deliberados y están documentados en [AGENTS.md](./AGENTS.md)
 
 ## Instalar en Claude Code
 
-El repositorio es un marketplace de plugins (`.claude-plugin/marketplace.json`) que contiene un único plugin, `splunk-skills`, con las seis skills indicadas arriba (`splunk-env-template` no se incluye: se copia por entorno, ver más abajo).
+El repositorio es un marketplace de plugins (`.claude-plugin/marketplace.json`) que contiene un único plugin, `splunk-skills`, con las nueve skills indicadas arriba (`splunk-env-template` no se incluye: se copia por entorno, ver más abajo).
 
 ```bash
 claude plugin marketplace add tsnaketech/splunk-skills

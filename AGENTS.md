@@ -21,6 +21,9 @@ splunk-ops/                 Platform administration (steady state)
 splunk-troubleshooting/     Diagnosing a broken or degraded platform
 splunk-ucc-framework/       Add-on (TA) development with the UCC framework
 splunk-ui/                  Splunk UI Design System (@splunk/* React packages)
+splunk-live-search/         Running read-only searches and REST reads against a live instance
+splunk-studio-converter/    Simple XML to Dashboard Studio conversion and Studio JSON linting
+splunk-app-viz-setup/       Studio custom visualizations and app setup pages, packaged together
 splunk-env-template/        Template for per-environment fact files
 ```
 
@@ -47,6 +50,9 @@ lines currently in force:
 | Why did it stop working? | `splunk-troubleshooting` |
 | How do I build a TA? | `splunk-ucc-framework` |
 | How do I build a React app or dashboard on Splunk? | `splunk-ui` |
+| What does this search actually return on the instance? | `splunk-live-search` |
+| How do I move this classic dashboard to Dashboard Studio? | `splunk-studio-converter` |
+| How do I ship a Studio custom viz, or a setup page for my app? | `splunk-app-viz-setup` |
 | What are the real names in *this* environment? | `splunk-env-<customer>` |
 
 Two boundaries that took work and should not be re-blurred:
@@ -54,6 +60,11 @@ Two boundaries that took work and should not be re-blurred:
 - **`rex` lives in `splunk-regex`, not `splunk-spl`.** `splunk-spl/references/fields-extraction.md`
   keeps `spath`, multivalue fields, nulls and typing, and points to `splunk-regex` for
   pattern writing. Do not reintroduce `rex` documentation in `splunk-spl`.
+- **Writing SPL is `splunk-spl`; running it is `splunk-live-search`.** The live skill
+  holds no SPL guidance beyond what its read-only guard refuses.
+- **A TA's configuration page is UCC's, not a setup page.** `splunk-app-viz-setup`
+  covers apps without UCC; Dashboard Studio JSON authoring by hand stays in
+  `splunk-studio-converter`, React dashboards in `splunk-ui`.
 - **`splunk-ops` is steady state, `splunk-troubleshooting` is incident.** "How do I set
   retention" is ops; "why did my data disappear" is troubleshooting, even though the
   answer may be a retention setting.
