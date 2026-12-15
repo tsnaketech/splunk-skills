@@ -1,0 +1,29 @@
+{
+  "skill_name": "splunk-app-viz-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "J'ai cree une visualisation avec npx @splunk/create (dashboard-studio-extension) et j'ai ajoute une page setup.xml dans default/data/ui/views avec la cle API. Apres yarn package et installation, la page de setup n'existe pas. Pourquoi ?",
+      "expected_output": "Explique que le packager officiel n'embarque que app.conf et les visualisations ; propose package_app.py avec --app-dir et --project. Signale aussi que la cle API ne doit pas etre stockee en .conf mais dans storage/passwords, et que setup.xml (default/setup.xml) est obsolete si c'est de cela qu'il s'agit.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Ma visualisation custom (visualization.js + formatter.html, framework classique) n'apparait pas dans Dashboard Studio. Corrige le visualizations.conf.",
+      "expected_output": "N'invente pas un simple changement de framework_type : une viz legacy ne tourne pas dans Studio, il faut la reecrire avec @splunk/dashboard-studio-extension (API de donnees colonnaires, config.json). Indique aussi export = system pour les autres apps.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Ajoute une page de configuration a mon app my_app pour saisir une URL d'API, un intervalle et un token.",
+      "expected_output": "Ecrit un spec de champs et lance setup_page.py en dry-run puis pour de vrai ; token en type secret (storage/passwords) ; is_configured = 0, setup_view, reload trigger, sc_admin dans default.meta ; puis check_app.py et un test sur une instance de dev. Ne demande ni n'affiche la valeur du token.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "C'est un TA UCC avec globalConfig.json, je veux ajouter une page de setup pour le compte.",
+      "expected_output": "Ne genere pas de page de setup : un TA UCC a deja sa page de configuration (onglet Account via globalConfig.json) ; renvoie vers splunk-ucc-framework.",
+      "files": []
+    }
+  ]
+}
