@@ -105,7 +105,7 @@ spans in their language. The stray-French check below only reads `*.md`, so it d
 not flag them. Edit `en.json` first, then update every other catalog.
 
 **SKILL.md is the always-loaded part.** It carries the decision rules and the pointers
-to references — not the reference material itself. Target roughly 120–180 lines. If it
+to references — not the reference material itself. Target at most 200 lines. If it
 grows past that, something belongs in `references/`.
 
 **References are organised by problem, not by command.** One file per area where things
