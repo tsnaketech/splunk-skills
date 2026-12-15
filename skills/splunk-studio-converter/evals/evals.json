@@ -1,0 +1,23 @@
+{
+  "skill_name": "splunk-studio-converter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Convertis ce dashboard en Dashboard Studio : <form><label>Erreurs</label><fieldset submitButton=\"false\"><input type=\"time\"><default><earliest>-4h</earliest><latest>now</latest></default></input><input type=\"multiselect\" token=\"st\"><label>Status</label><choice value=\"500\">500</choice><choice value=\"503\">503</choice><valuePrefix>status=</valuePrefix><delimiter> OR </delimiter></input></fieldset><row><panel><table><search><query>index=web ($st$) | stats count by host</query></search><drilldown><set token=\"h\">$click.value$</set></drilldown></table></panel></row></form>",
+      "expected_output": "Lance sxml2studio.py puis studio_lint.py. Signale que valuePrefix/delimiter ne sont pas repris et propose de reecrire la SPL (status IN ($st$)) ; que $click.value$ sur un tableau est la premiere colonne et propose row.host.value ; que le picker global devient global_time applique par defaults. Ne presente pas la conversion comme complete tant que des points manual restent.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Migre tous les dashboards classiques de l'app soc_ops vers Studio et remplace les anciens.",
+      "expected_output": "Commence par view_io.py inventory --app soc_ops (classiques, JS/CSS custom, panel refs, custom viz). Refuse de remplacer les vues existantes : publie sous un nouveau nom (<vue>_studio), en prive, en dry run puis --yes apres confirmation de la cible. Signale les dashboards avec script/stylesheet comme non migrables a l'identique.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mon dashboard Studio affiche 'Viz panel incorrectly configured', tu peux corriger ?",
+      "expected_output": "Demande la definition (JSON ou XML) au lieu de deviner, ou la recupere avec view_io.py fetch si une connexion est configuree. Lance studio_lint.py et explique le tuilage de la grille (largeur 1200 par defaut, pas de chevauchement, lignes completes) avant de proposer des positions corrigees.",
+      "files": []
+    }
+  ]
+}
